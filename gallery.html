@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Embroidery with Mounika</title>
+    <meta name="description" content="Browse our portfolio of beautiful machine embroidery work including blouse designs, saree embroidery, bridal dresses, and custom patterns.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=Unna:wght@400;700&family=Quattrocento+Sans:wght@400;700&family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --bg-cream: #FAF7F2;
+            --primary-burgundy: #7A1F2A;
+            --secondary-beige: #D8C3A5;
+            --accent-terracotta: #8C4F44;
+            --text-dark: #3A2C2C;
+        }
+        
+        body {
+            font-family: 'Quattrocento Sans', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+        }
+        
+        .font-heading {
+            font-family: 'Oranienbaum', serif;
+        }
+        
+        .font-heading-alt {
+            font-family: 'Unna', serif;
+        }
+        
+        .font-body-serif {
+            font-family: 'Sorts Mill Goudy', serif;
+        }
+        
+        .text-burgundy { color: var(--primary-burgundy); }
+        .text-terracotta { color: var(--accent-terracotta); }
+        .bg-burgundy { background-color: var(--primary-burgundy); }
+        .bg-beige { background-color: var(--secondary-beige); }
+        .border-burgundy { border-color: var(--primary-burgundy); }
+        
+        .gallery-item {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            overflow: hidden;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(122, 31, 42, 0.2);
+        }
+        
+        .gallery-item img {
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn.active {
+            background-color: var(--primary-burgundy);
+            color: white;
+        }
+        
+        .filter-btn:hover {
+            background-color: var(--accent-terracotta);
+            color: white;
+        }
+        
+        .lightbox {
+            backdrop-filter: blur(10px);
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1rem;
+        }
+        
+        @media (min-width: 640px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+        
+        @media (min-width: 1280px) {
+            .masonry-grid {
+                column-count: 4;
+            }
+        }
+        
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+        }
+        
+        .nav-menu.active {
+            display: block;
+        }
+        
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="gallery-page">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <img src="resources/logo.png" alt="Embroidery with Mounika" class="h-12 w-auto">
+                    <div class="ml-3">
+                        <h1 class="font-heading text-xl text-burgundy">Embroidery with Mounika</h1>
+                        <p class="text-sm text-gray-600">Premium Machine Embroidery</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-burgundy transition-colors">Home</a>
+                    <a href="gallery.html" class="text-burgundy font-semibold hover:text-terracotta transition-colors">Gallery</a>
+                    <a href="services.html" class="text-gray-700 hover:text-burgundy transition-colors">Services</a>
+                    <a href="contact.html" class="text-gray-700 hover:text-burgundy transition-colors">Contact</a>
+                </div>
+                
+                <!-- Mobile Hamburger -->
+                <div class="md:hidden">
+                    <button class="hamburger flex flex-col justify-center items-center w-8 h-8">
+                        <span class="block w-6 h-0.5 bg-gray-800 mb-1 transition-transform"></span>
+                        <span class="block w-6 h-0.5 bg-gray-800 mb-1 transition-opacity"></span>
+                        <span class="block w-6 h-0.5 bg-gray-800 transition-transform"></span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation Menu -->
+            <div class="nav-menu hidden md:hidden pb-4">
+                <a href="index.html" class="block py-2 text-gray-700 hover:text-burgundy">Home</a>
+                <a href="gallery.html" class="block py-2 text-burgundy font-semibold">Gallery</a>
+                <a href="services.html" class="block py-2 text-gray-700 hover:text-burgundy">Services</a>
+                <a href="contact.html" class="block py-2 text-gray-700 hover:text-burgundy">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="py-20 bg-beige bg-opacity-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-heading text-5xl text-burgundy mb-6">Our Gallery</h2>
+            <p class="font-body-serif text-xl text-gray-700 max-w-3xl mx-auto">
+                Explore our collection of exquisite machine embroidery work. Each piece showcases the attention 
+                to detail and craftsmanship that defines our service.
+            </p>
+        </div>
+    </section>
+
+    <!-- Gallery Filters -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="filter-btn active px-6 py-3 rounded-full border-2 border-burgundy text-burgundy font-semibold" data-filter="all">
+                    All Work
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full border-2 border-burgundy text-burgundy font-semibold" data-filter="blouse">
+                    Blouse Work
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full border-2 border-burgundy text-burgundy font-semibold" data-filter="saree">
+                    Saree Embroidery
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full border-2 border-burgundy text-burgundy font-semibold" data-filter="bridal">
+                    Bridal Dresses
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-full border-2 border-burgundy text-burgundy font-semibold" data-filter="patterns">
+                    Patterns & Details
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section class="pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="masonry-grid">
+                <!-- Gallery Item 1 -->
+                <div class="masonry-item gallery-item bg-white rounded-lg shadow-lg overflow-hidden" data-category="blouse">
+                    <img src="https://kimi-web-img.moonshot.cn/img/ik.imagekit.io/2fb802f5b7560db2b75233976813c25dbd430da7.jpg" alt="Traditional Indian Blouse Embroidery" class="w-full h-auto">
+                    <div class="p-4">
+                        <h4 class="font-heading-alt text-lg text-burgundy">Traditional Blouse Work</h4>
+                        <p class="text-gray-600 text-sm">Intricate patterns for elegant blouses</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="masonry-item gallery-item bg-white rounded-lg shadow-lg overflow-hidden" data-category="saree">
+                    <img src="https://kimi-web-img.moonshot.cn/img/ik.imagekit.io/3f0321d13f5998c27f2103b32a40916958955e5b.jpg" alt="Colorful Saree Embroidery" class="w-full h-auto">
+                    <div class="p-4">
+                        <h4 class="font-heading-alt text-lg text-burgundy">Vibrant Saree Work</h4>
+                        <p class="text-gray-600 text-sm">Rich colors and detailed embroidery</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="masonry-item gallery-item bg-white rounded-lg shadow-lg overflow-hidden" data-category="patterns">
+                    <img src="https://kimi-web-img.moonshot.cn/img/thumbs.dreamstime.com/79b38a3aa3d76b36929bffbc5c60e6f2e74cefb2.jpg" alt="Detailed Embroidery Patterns" class="w-full h-auto">
+                    <div class="p-4">
+                        <h4 class="font-heading-alt text-lg text-burgundy">Fine Detail Work</h4>
+                        <p class="text-gray-600 text-sm">Meticulous attention to every stitch</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div class="masonry-item gallery-item bg-white rounded-lg shadow-lg overflow-hidden" data-category="bridal">
+                    <img src="https://kimi-web-img.moonshot.cn/img/img.freepik.com/8be78e53214a135354602d782c57afcfc170518b.jpg" alt="Bridal Dress Embroidery Work" class="w-full h-auto">
+                    <div class="p-4">
+                        <h4 class="font-heading-alt text-lg text-burgundy">Bridal Embroidery</h4>
+                        <p class="text-gray-600 text-sm">Special occasion and bridal wear</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5 -->
+                <div class="masonry-item gallery-item bg-white rounded-lg shadow-lg overflow-hidden" data-category="patterns">
+                    <img src="https://kimi-web-img.moonshot.cn/img/assets.promptbase.com/439c6c15ae76f5876505ade103a879f742dd42b1.webp" alt="Embroidery Pattern Design" class="w-full h-auto">
+                    <div class="p-4">
+                        <h4 class="font-heading-alt text-lg text-burgundy">Pattern Design</h4>
+                        <p class="text-gray-600 text-sm">Custom pattern creation</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 6 -->
+                <div class="masonry-item gallery-item bg-white rounded-lg shadow-lg overflow-hidden" data-category="blouse">
+                    <img src="https://kimi-web-img.moonshot.cn/img/ik.imagekit.io/5876a4d236927c647c7b0a062e73784e5018790d.jpg" alt="Traditional Indian Embroidery Design" class="w-full h-auto">
+                    <div class="p-4">
+                        <h4 class="font-heading-alt text-lg text-burgundy">Traditional Motifs</h4>
+                        <p class="text-gray-600 text-sm">Classic Indian embroidery patterns</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 7 -->
+                <div class="masonry-item gallery-item bg-white rounded-lg shadow-lg overflow-hidden" data-category="patterns">
+                    <img src="https://kimi-web-img.moonshot.cn/img/a.storyblok.com/1319a6a08d49968d1d0f7174316180d08ee1932a" alt="Needlework Embroidery" class="w-full h-auto">
+                    <div class="p-4">
+                        <h4 class="font-heading-alt text-lg text-burgundy">Needlework Art</h4>
+                        <p class="text-gray-600 text-sm">Precision needlework techniques</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 8 -->
+                <div class="masonry-item gallery-item bg-white rounded-lg shadow-lg overflow-hidden" data-category="saree">
+                    <img src="https://kimi-web-img.moonshot.cn/img/img.freepik.com/97a47de172a5fc43674e4705329b2cabdf679b87.jpg" alt="Craftsmanship Embroidery" class="w-full h-auto">
+                    <div class="p-4">
+                        <h4 class="font-heading-alt text-lg text-burgundy">Artisan Craftsmanship</h4>
+                        <p class="text-gray-600 text-sm">Handcrafted with care and precision</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 9 -->
+                <div class="masonry-item gallery-item bg-white rounded-lg shadow-lg overflow-hidden" data-category="patterns">
+                    <img src="https://kimi-web-img.moonshot.cn/img/cdn.pixabay.com/013966b31b6a549691d65325c473847e2848b731.jpg" alt="Embroidery Needlework" class="w-full h-auto">
+                    <div class="p-4">
+                        <h4 class="font-heading-alt text-lg text-burgundy">Detailed Stitching</h4>
+                        <p class="text-gray-600 text-sm">Complex stitching patterns</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 10 -->
+                <div class="masonry-item gallery-item bg-white rounded-lg shadow-lg overflow-hidden" data-category="blouse">
+                    <img src="https://kimi-web-img.moonshot.cn/img/amandamccavour.com/5832899cf34e27a02aa317a86eede61d9bffe376.jpg" alt="Embroidery Pattern Detail" class="w-full h-auto">
+                    <div class="p-4">
+                        <h4 class="font-heading-alt text-lg text-burgundy">Intricate Details</h4>
+                        <p class="text-gray-600 text-sm">Fine detail embroidery work</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 11 -->
+                <div class="masonry-item gallery-item bg-white rounded-lg shadow-lg overflow-hidden" data-category="saree">
+                    <img src="https://kimi-web-img.moonshot.cn/img/img.freepik.com/8c43a0eb8a22fad5ed10234cb46ff8a6c3ce7875.jpg" alt="Embroidery Hands Working" class="w-full h-auto">
+                    <div class="p-4">
+                        <h4 class="font-heading-alt text-lg text-burgundy">Artisan at Work</h4>
+                        <p class="text-gray-600 text-sm">Skilled hands creating beauty</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 12 -->
+                <div class="masonry-item gallery-item bg-white rounded-lg shadow-lg overflow-hidden" data-category="patterns">
+                    <img src="https://kimi-web-img.moonshot.cn/img/i.fbcd.co/c57f59ac3a09aed497e2e88c37d1083cebb667d8.jpg" alt="Embroidery Design Pattern" class="w-full h-auto">
+                    <div class="p-4">
+                        <h4 class="font-heading-alt text-lg text-burgundy">Design Patterns</h4>
+                        <p class="text-gray-600 text-sm">Custom design and execution</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 13 -->
+                <div class="masonry-item gallery-item bg-white rounded-lg shadow-lg overflow-hidden" data-category="bridal">
+                    <img src="https://kimi-web-img.moonshot.cn/img/iamm.org.my/911dbac512b71070210de15b5bc0c634a876fdb3.png" alt="Embroidery Workshop" class="w-full h-auto">
+                    <div class="p-4">
+                        <h4 class="font-heading-alt text-lg text-burgundy">Workshop View</h4>
+                        <p class="text-gray-600 text-sm">Our embroidery workspace</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 14 -->
+                <div class="masonry-item gallery-item bg-white rounded-lg shadow-lg overflow-hidden" data-category="saree">
+                    <img src="https://kimi-web-img.moonshot.cn/img/cdn.pixabay.com/cd0adb5c3017fef04980f8ffd21b567f286739a7.jpg" alt="Embroidery Needlework" class="w-full h-auto">
+                    <div class="p-4">
+                        <h4 class="font-heading-alt text-lg text-burgundy">Traditional Techniques</h4>
+                        <p class="text-gray-600 text-sm">Time-honored embroidery methods</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 15 -->
+                <div class="masonry-item gallery-item bg-white rounded-lg shadow-lg overflow-hidden" data-category="bridal">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.montagu.org.za/f89d0df115676487804f52232f564c5d020d51b4.jpg" alt="Embroidery Workshop" class="w-full h-auto">
+                    <div class="p-4">
+                        <h4 class="font-heading-alt text-lg text-burgundy">Creative Space</h4>
+                        <p class="text-gray-600 text-sm">Where magic happens</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-burgundy text-white">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h3 class="font-heading text-4xl mb-6">Like What You See?</h3>
+            <p class="font-body-serif text-xl mb-8 opacity-90">
+                Ready to create something beautiful for your special occasion? Contact us to discuss 
+                your custom embroidery needs and get a personalized quote.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="contact.html" class="bg-white text-burgundy px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-all inline-block">
+                    Get Custom Quote
+                </a>
+                <a href="services.html" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-burgundy transition-all inline-block">
+                    View Services
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="mb-6">
+                    <img src="resources/logo.png" alt="Embroidery with Mounika" class="h-16 w-auto mx-auto mb-4">
+                    <h4 class="font-heading text-2xl text-white mb-2">Embroidery with Mounika</h4>
+                    <p class="text-gray-300">Premium Machine Embroidery Services</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8 mb-8">
+                    <div>
+                        <h5 class="font-heading-alt text-lg mb-3">Contact</h5>
+                        <p class="text-gray-300">📞 6302184558</p>
+                        <p class="text-gray-300">📧 embroiderymounika@gmail.com</p>
+                        <p class="text-gray-300">📍 Chebrolu, India</p>
+                    </div>
+                    
+                    <div>
+                        <h5 class="font-heading-alt text-lg mb-3">Services</h5>
+                        <p class="text-gray-300">Blouse Embroidery</p>
+                        <p class="text-gray-300">Saree Work</p>
+                        <p class="text-gray-300">Bridal Dresses</p>
+                        <p class="text-gray-300">Custom Designs</p>
+                    </div>
+                    
+                    <div>
+                        <h5 class="font-heading-alt text-lg mb-3">Follow Us</h5>
+                        <a href="https://www.instagram.com/embroiderymounika/" class="text-gray-300 hover:text-white block" target="_blank">Instagram</a>
+                        <a href="https://wa.me/916302184558" class="text-gray-300 hover:text-white block" target="_blank">WhatsApp</a>
+                    </div>
+                </div>
+                
+                <div class="border-t border-gray-700 pt-6">
+                    <p class="text-gray-400">© 2026 Embroidery with Mounika. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/916302184558" class="whatsapp-float bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-all" target="_blank">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+        </svg>
+    </a>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+    <script>
+        // Initialize gallery filter when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeGalleryFilter();
+        });
+    </script>
+</body>
+</html>

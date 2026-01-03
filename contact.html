@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Embroidery with Mounika</title>
+    <meta name="description" content="Contact Embroidery with Mounika for custom embroidery services in Chebrolu. Get quotes, place orders, and discuss your embroidery needs.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=Unna:wght@400;700&family=Quattrocento+Sans:wght@400;700&family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --bg-cream: #FAF7F2;
+            --primary-burgundy: #7A1F2A;
+            --secondary-beige: #D8C3A5;
+            --accent-terracotta: #8C4F44;
+            --text-dark: #3A2C2C;
+        }
+        
+        body {
+            font-family: 'Quattrocento Sans', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+        }
+        
+        .font-heading {
+            font-family: 'Oranienbaum', serif;
+        }
+        
+        .font-heading-alt {
+            font-family: 'Unna', serif;
+        }
+        
+        .font-body-serif {
+            font-family: 'Sorts Mill Goudy', serif;
+        }
+        
+        .text-burgundy { color: var(--primary-burgundy); }
+        .text-terracotta { color: var(--accent-terracotta); }
+        .bg-burgundy { background-color: var(--primary-burgundy); }
+        .bg-beige { background-color: var(--secondary-beige); }
+        .border-burgundy { border-color: var(--primary-burgundy); }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .progress-bar {
+            transition: width 0.3s ease;
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: var(--primary-burgundy);
+            box-shadow: 0 0 0 3px rgba(122, 31, 42, 0.1);
+        }
+        
+        .form-input.error {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .nav-menu.active {
+            display: block;
+        }
+        
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .contact-card {
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(122, 31, 42, 0.1);
+        }
+        
+        .service-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .service-option:hover {
+            background-color: rgba(122, 31, 42, 0.05);
+        }
+        
+        .service-option.selected {
+            background-color: var(--primary-burgundy);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <img src="resources/logo.png" alt="Embroidery with Mounika" class="h-12 w-auto">
+                    <div class="ml-3">
+                        <h1 class="font-heading text-xl text-burgundy">Embroidery with Mounika</h1>
+                        <p class="text-sm text-gray-600">Premium Machine Embroidery</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-burgundy transition-colors">Home</a>
+                    <a href="gallery.html" class="text-gray-700 hover:text-burgundy transition-colors">Gallery</a>
+                    <a href="services.html" class="text-gray-700 hover:text-burgundy transition-colors">Services</a>
+                    <a href="contact.html" class="text-burgundy font-semibold hover:text-terracotta transition-colors">Contact</a>
+                </div>
+                
+                <!-- Mobile Hamburger -->
+                <div class="md:hidden">
+                    <button class="hamburger flex flex-col justify-center items-center w-8 h-8">
+                        <span class="block w-6 h-0.5 bg-gray-800 mb-1 transition-transform"></span>
+                        <span class="block w-6 h-0.5 bg-gray-800 mb-1 transition-opacity"></span>
+                        <span class="block w-6 h-0.5 bg-gray-800 transition-transform"></span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation Menu -->
+            <div class="nav-menu hidden md:hidden pb-4">
+                <a href="index.html" class="block py-2 text-gray-700 hover:text-burgundy">Home</a>
+                <a href="gallery.html" class="block py-2 text-gray-700 hover:text-burgundy">Gallery</a>
+                <a href="services.html" class="block py-2 text-gray-700 hover:text-burgundy">Services</a>
+                <a href="contact.html" class="block py-2 text-burgundy font-semibold">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="py-20 bg-beige bg-opacity-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-heading text-5xl text-burgundy mb-6">Contact Us</h2>
+            <p class="font-body-serif text-xl text-gray-700 max-w-3xl mx-auto">
+                Ready to create something beautiful? Get in touch with us to discuss your embroidery needs, 
+                request a quote, or place an order. We're here to bring your vision to life.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-3 gap-8 mb-16">
+                <!-- Phone Contact -->
+                <div class="contact-card bg-white p-8 rounded-lg shadow-lg text-center animate-fade-in">
+                    <div class="w-16 h-16 bg-burgundy rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-heading-alt text-xl text-burgundy mb-3">Phone</h3>
+                    <p class="text-gray-600 mb-4">Call us for immediate assistance or to discuss your project</p>
+                    <a href="tel:+916302184558" class="text-burgundy font-semibold hover:text-terracotta transition-colors text-lg">
+                        +91 6302184558
+                    </a>
+                </div>
+
+                <!-- Email Contact -->
+                <div class="contact-card bg-white p-8 rounded-lg shadow-lg text-center animate-fade-in">
+                    <div class="w-16 h-16 bg-burgundy rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-heading-alt text-xl text-burgundy mb-3">Email</h3>
+                    <p class="text-gray-600 mb-4">Send us detailed requirements or design references</p>
+                    <a href="mailto:embroiderymounika@gmail.com" class="text-burgundy font-semibold hover:text-terracotta transition-colors text-lg">
+                        embroiderymounika@gmail.com
+                    </a>
+                </div>
+
+                <!-- WhatsApp Contact -->
+                <div class="contact-card bg-white p-8 rounded-lg shadow-lg text-center animate-fade-in">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-heading-alt text-xl text-burgundy mb-3">WhatsApp</h3>
+                    <p class="text-gray-600 mb-4">Quick communication for quotes and order updates</p>
+                    <a href="https://wa.me/916302184558" class="text-burgundy font-semibold hover:text-terracotta transition-colors text-lg" target="_blank">
+                        Message on WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Location -->
+            <div class="bg-white p-8 rounded-lg shadow-lg text-center animate-fade-in">
+                <div class="w-16 h-16 bg-burgundy rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                </div>
+                <h3 class="font-heading-alt text-xl text-burgundy mb-3">Location</h3>
+                <p class="text-gray-600 mb-4">Visit our home-based studio in Chebrolu for consultations</p>
+                <p class="text-burgundy font-semibold text-lg">
+                    📍 Chebrolu, India
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Enquiry Form -->
+    <section class="py-20 bg-beige bg-opacity-30">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h3 class="font-heading text-4xl text-burgundy mb-4">Order Enquiry</h3>
+                <p class="font-body-serif text-lg text-gray-700">
+                    Fill out our detailed form to get an accurate quote for your embroidery project. 
+                    We'll review your requirements and get back to you via WhatsApp.
+                </p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+                <div class="mb-8">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-semibold text-burgundy">Step <span id="currentStep">1</span> of 4</span>
+                        <span class="text-sm text-gray-600">Progress</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div class="progress-bar bg-burgundy h-2 rounded-full" style="width: 25%"></div>
+                    </div>
+                </div>
+
+                <form id="orderForm" class="space-y-6">
+                    <!-- Step 1: Personal Information -->
+                    <div class="form-step active" data-step="0">
+                        <h4 class="font-heading-alt text-2xl text-burgundy mb-6">Personal Information</h4>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Full Name *</label>
+                                <input type="text" name="name" required class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none" placeholder="Enter your full name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Phone Number *</label>
+                                <input type="tel" name="phone" required class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none" placeholder="+91 9876543210">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                                <input type="email" name="email" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none" placeholder="your@email.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Location</label>
+                                <input type="text" name="location" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none" placeholder="Your city/area">
+                            </div>
+                        </div>
+                        <div class="flex justify-end mt-8">
+                            <button type="button" class="next-btn bg-burgundy text-white px-8 py-3 rounded-lg font-semibold hover:bg-opacity-90 transition-all">
+                                Next Step
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Service Selection -->
+                    <div class="form-step" data-step="1">
+                        <h4 class="font-heading-alt text-2xl text-burgundy mb-6">Select Service</h4>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="service-option p-4 border-2 border-gray-200 rounded-lg" data-service="blouse">
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-3">🪡</span>
+                                    <div>
+                                        <h5 class="font-semibold">Blouse Embroidery</h5>
+                                        <p class="text-sm text-gray-600">Starting from ₹500</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="service-option p-4 border-2 border-gray-200 rounded-lg" data-service="saree">
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-3">🥻</span>
+                                    <div>
+                                        <h5 class="font-semibold">Saree Embroidery</h5>
+                                        <p class="text-sm text-gray-600">Starting from ₹1000</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="service-option p-4 border-2 border-gray-200 rounded-lg" data-service="bridal">
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-3">👰</span>
+                                    <div>
+                                        <h5 class="font-semibold">Bridal Dress Embroidery</h5>
+                                        <p class="text-sm text-gray-600">Custom pricing</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="service-option p-4 border-2 border-gray-200 rounded-lg" data-service="name">
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-3">🏷️</span>
+                                    <div>
+                                        <h5 class="font-semibold">Name & Logo Work</h5>
+                                        <p class="text-sm text-gray-600">Starting from ₹200</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="service-option p-4 border-2 border-gray-200 rounded-lg" data-service="zigzag">
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-3">⚡</span>
+                                    <div>
+                                        <h5 class="font-semibold">Zigzag Work</h5>
+                                        <p class="text-sm text-gray-600">Starting from ₹300</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="service-option p-4 border-2 border-gray-200 rounded-lg" data-service="stitching">
+                                <div class="flex items-center">
+                                    <span class="text-2xl mr-3">🧵</span>
+                                    <div>
+                                        <h5 class="font-semibold">Stitching Services</h5>
+                                        <p class="text-sm text-gray-600">Starting from ₹400</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between mt-8">
+                            <button type="button" class="prev-btn bg-gray-300 text-gray-700 px-8 py-3 rounded-lg font-semibold hover:bg-gray-400 transition-all">
+                                Previous
+                            </button>
+                            <button type="button" class="next-btn bg-burgundy text-white px-8 py-3 rounded-lg font-semibold hover:bg-opacity-90 transition-all">
+                                Next Step
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Project Details -->
+                    <div class="form-step" data-step="2">
+                        <h4 class="font-heading-alt text-2xl text-burgundy mb-6">Project Details</h4>
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Project Description *</label>
+                                <textarea name="description" required rows="4" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none" placeholder="Describe your embroidery project in detail..."></textarea>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Quantity</label>
+                                    <input type="number" name="quantity" min="1" value="1" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Preferred Deadline</label>
+                                    <input type="date" name="deadline" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Budget Range</label>
+                                <select name="budget" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none">
+                                    <option value="">Select budget range</option>
+                                    <option value="under-500">Under ₹500</option>
+                                    <option value="500-1000">₹500 - ₹1,000</option>
+                                    <option value="1000-2500">₹1,000 - ₹2,500</option>
+                                    <option value="2500-5000">₹2,500 - ₹5,000</option>
+                                    <option value="above-5000">Above ₹5,000</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Special Requirements</label>
+                                <textarea name="requirements" rows="3" class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none" placeholder="Any special colors, patterns, or instructions..."></textarea>
+                            </div>
+                        </div>
+                        <div class="flex justify-between mt-8">
+                            <button type="button" class="prev-btn bg-gray-300 text-gray-700 px-8 py-3 rounded-lg font-semibold hover:bg-gray-400 transition-all">
+                                Previous
+                            </button>
+                            <button type="button" class="next-btn bg-burgundy text-white px-8 py-3 rounded-lg font-semibold hover:bg-opacity-90 transition-all">
+                                Next Step
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Review & Submit -->
+                    <div class="form-step" data-step="3">
+                        <h4 class="font-heading-alt text-2xl text-burgundy mb-6">Review & Submit</h4>
+                        <div class="bg-gray-50 p-6 rounded-lg mb-6">
+                            <h5 class="font-semibold text-burgundy mb-4">Order Summary</h5>
+                            <div id="orderSummary" class="space-y-2 text-sm text-gray-600">
+                                <!-- Summary will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-50 border border-blue-200 p-4 rounded-lg mb-6">
+                            <div class="flex items-start">
+                                <svg class="w-5 h-5 text-blue-500 mt-0.5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                                </svg>
+                                <div>
+                                    <h6 class="font-semibold text-blue-800 mb-1">Note:</h6>
+                                    <p class="text-blue-700 text-sm">After submitting this form, we will contact you via WhatsApp to confirm your order details and provide a final quote.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between">
+                            <button type="button" class="prev-btn bg-gray-300 text-gray-700 px-8 py-3 rounded-lg font-semibold hover:bg-gray-400 transition-all">
+                                Previous
+                            </button>
+                            <button type="submit" class="bg-burgundy text-white px-8 py-3 rounded-lg font-semibold hover:bg-opacity-90 transition-all">
+                                Submit Enquiry
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-burgundy text-white">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h3 class="font-heading text-4xl mb-6">Prefer Direct Contact?</h3>
+            <p class="font-body-serif text-xl mb-8 opacity-90">
+                Reach out to us directly through WhatsApp for quick questions, instant quotes, 
+                or to share design images and references.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://wa.me/916302184558" class="bg-green-500 text-white px-8 py-4 rounded-lg font-semibold hover:bg-green-600 transition-all inline-block" target="_blank">
+                    WhatsApp Us Now
+                </a>
+                <a href="tel:+916302184558" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-burgundy transition-all inline-block">
+                    Call Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="mb-6">
+                    <img src="resources/logo.png" alt="Embroidery with Mounika" class="h-16 w-auto mx-auto mb-4">
+                    <h4 class="font-heading text-2xl text-white mb-2">Embroidery with Mounika</h4>
+                    <p class="text-gray-300">Premium Machine Embroidery Services</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8 mb-8">
+                    <div>
+                        <h5 class="font-heading-alt text-lg mb-3">Contact</h5>
+                        <p class="text-gray-300">📞 6302184558</p>
+                        <p class="text-gray-300">📧 embroiderymounika@gmail.com</p>
+                        <p class="text-gray-300">📍 Chebrolu, India</p>
+                    </div>
+                    
+                    <div>
+                        <h5 class="font-heading-alt text-lg mb-3">Services</h5>
+                        <p class="text-gray-300">Blouse Embroidery</p>
+                        <p class="text-gray-300">Saree Work</p>
+                        <p class="text-gray-300">Bridal Dresses</p>
+                        <p class="text-gray-300">Custom Designs</p>
+                    </div>
+                    
+                    <div>
+                        <h5 class="font-heading-alt text-lg mb-3">Follow Us</h5>
+                        <a href="https://www.instagram.com/embroiderymounika/" class="text-gray-300 hover:text-white block" target="_blank">Instagram</a>
+                        <a href="https://wa.me/916302184558" class="text-gray-300 hover:text-white block" target="_blank">WhatsApp</a>
+                    </div>
+                </div>
+                
+                <div class="border-t border-gray-700 pt-6">
+                    <p class="text-gray-400">© 2026 Embroidery with Mounika. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/916302184558" class="whatsapp-float bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-all" target="_blank">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+        </svg>
+    </a>
+
+    <!-- Scripts -->
+    <script src="main.js"></script>
+    <script>
+        // Enhanced form functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('orderForm');
+            const steps = form.querySelectorAll('.form-step');
+            const nextBtns = form.querySelectorAll('.next-btn');
+            const prevBtns = form.querySelectorAll('.prev-btn');
+            const progressBar = form.querySelector('.progress-bar');
+            const currentStepSpan = document.getElementById('currentStep');
+            let currentStep = 0;
+            let selectedServices = [];
+
+            // Service selection
+            document.querySelectorAll('.service-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const service = this.dataset.service;
+                    
+                    if (this.classList.contains('selected')) {
+                        this.classList.remove('selected');
+                        selectedServices = selectedServices.filter(s => s !== service);
+                    } else {
+                        this.classList.add('selected');
+                        selectedServices.push(service);
+                    }
+                });
+            });
+
+            // Next button functionality
+            nextBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (validateStep(currentStep)) {
+                        currentStep++;
+                        showStep(currentStep);
+                        
+                        if (currentStep === 3) {
+                            generateOrderSummary();
+                        }
+                    }
+                });
+            });
+
+            // Previous button functionality
+            prevBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    currentStep--;
+                    showStep(currentStep);
+                });
+            });
+
+            function showStep(stepIndex) {
+                steps.forEach((step, index) => {
+                    step.classList.toggle('active', index === stepIndex);
+                });
+                
+                const progress = ((stepIndex + 1) / steps.length) * 100;
+                progressBar.style.width = progress + '%';
+                currentStepSpan.textContent = stepIndex + 1;
+            }
+
+            function validateStep(stepIndex) {
+                const step = steps[stepIndex];
+                const requiredFields = step.querySelectorAll('[required]');
+                let isValid = true;
+
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        field.classList.add('error');
+                        isValid = false;
+                    } else {
+                        field.classList.remove('error');
+                    }
+                });
+
+                // Special validation for step 1 (service selection)
+                if (stepIndex === 1 && selectedServices.length === 0) {
+                    alert('Please select at least one service.');
+                    isValid = false;
+                }
+
+                if (!isValid && stepIndex !== 1) {
+                    alert('Please fill in all required fields.');
+                }
+
+                return isValid;
+            }
+
+            function generateOrderSummary() {
+                const formData = new FormData(form);
+                const summary = document.getElementById('orderSummary');
+                
+                let summaryHTML = '';
+                
+                // Personal info
+                summaryHTML += `<div><strong>Name:</strong> ${formData.get('name')}</div>`;
+                summaryHTML += `<div><strong>Phone:</strong> ${formData.get('phone')}</div>`;
+                if (formData.get('email')) {
+                    summaryHTML += `<div><strong>Email:</strong> ${formData.get('email')}</div>`;
+                }
+                
+                // Services
+                if (selectedServices.length > 0) {
+                    summaryHTML += `<div><strong>Services:</strong> ${selectedServices.join(', ')}</div>`;
+                }
+                
+                // Project details
+                if (formData.get('description')) {
+                    summaryHTML += `<div><strong>Description:</strong> ${formData.get('description')}</div>`;
+                }
+                if (formData.get('quantity')) {
+                    summaryHTML += `<div><strong>Quantity:</strong> ${formData.get('quantity')}</div>`;
+                }
+                if (formData.get('budget')) {
+                    summaryHTML += `<div><strong>Budget:</strong> ${formData.get('budget')}</div>`;
+                }
+                
+                summary.innerHTML = summaryHTML;
+            }
+
+            // Form submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(form);
+                let message = `New embroidery enquiry from ${formData.get('name')}\n\n`;
+                message += `Phone: ${formData.get('phone')}\n`;
+                
+                if (formData.get('email')) {
+                    message += `Email: ${formData.get('email')}\n`;
+                }
+                
+                if (selectedServices.length > 0) {
+                    message += `Services: ${selectedServices.join(', ')}\n`;
+                }
+                
+                if (formData.get('description')) {
+                    message += `Description: ${formData.get('description')}\n`;
+                }
+                
+                if (formData.get('quantity')) {
+                    message += `Quantity: ${formData.get('quantity')}\n`;
+                }
+                
+                if (formData.get('budget')) {
+                    message += `Budget: ${formData.get('budget')}\n`;
+                }
+                
+                if (formData.get('requirements')) {
+                    message += `Special requirements: ${formData.get('requirements')}\n`;
+                }
+                
+                const whatsappUrl = `https://wa.me/916302184558?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+                
+                // Show success message
+                showNotification('Enquiry submitted successfully! We will contact you via WhatsApp.', 'success');
+                
+                // Reset form
+                setTimeout(() => {
+                    form.reset();
+                    currentStep = 0;
+                    showStep(0);
+                    selectedServices = [];
+                    document.querySelectorAll('.service-option.selected').forEach(option => {
+                        option.classList.remove('selected');
+                    });
+                }, 2000);
+            });
+
+            // Initialize first step
+            showStep(0);
+        });
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification fixed top-4 right-4 p-4 rounded-lg text-white z-50 ${
+                type === 'success' ? 'bg-green-500' : 
+                type === 'error' ? 'bg-red-500' : 
+                'bg-blue-500'
+            }`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
